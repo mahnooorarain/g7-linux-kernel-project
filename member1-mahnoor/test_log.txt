@@ -1,0 +1,41 @@
+=== Date ===
+Wed Dec 16 10:52:58 PM UTC 2026
+
+=== uname -a ===
+Linux g7-mazora 6.12.121-G7-mazora #1 SMP PREEMPT_DYNAMIC Wed Dec 16 22:47:35 UTC 2026 x86_64 GNU/Linux
+
+=== uname -r ===
+6.12.121-G7-mazora
+
+=== dmesg (boot banner) ===
+[    0.000000] Linux version 6.12.121-G7-mazora (mazora@g7-mazora) (gcc (Ubuntu 15.2.0-16ubuntu1) 15.2.0, GNU ld (GNU Binutils for Ubuntu) 2.46) #1 SMP PREEMPT_DYNAMIC Wed Dec 16 22:47:35 UTC 2026
+[    0.000000] ==========================================================
+[    0.000000] OS Name: mazora | Group Number: 7 (G7)
+[    0.000000] Members: 242741 (Mahnoor), 242750 (Ammara Aslam), 242783 (Zainab)
+[    0.000000] ==========================================================
+
+=== test_part1 output ===
+=== Testing syscall 463 (g7_procinfo) ===
+pid=3992 (getpid=3992), tgid=3992, ppid=3678 (getppid=3678)
+uid=1000, gid=1000, state=0, nice=0, comm=test_part1
+utime=0, stime=1000000, start_time=85176534192
+
+=== Testing syscall 464 (g7_groupinfo) ===
+OS Name       : mazora
+Group Number  : 7
+Members       : 242741 Mahnoor, 242750 Ammara Aslam, 242783 Zainab
+SCHED_RR slice: 200 ms
+Mem threshold : 80 MB
+Device / buf  : /dev/group7 (4 KB)
+Boot uptime   : 85177 ms
+
+=== Negative / error-handling checks ===
+g7_procinfo(NULL)  -> ret=-1 errno=22 (Invalid argument)
+g7_groupinfo(NULL) -> ret=-1 errno=22 (Invalid argument)
+g7_procinfo(bad)   -> ret=-1 errno=14 (Bad address)
+
+=== dmesg (syscall invocations) ===
+[   49.169256] g7_procinfo: returned info for pid=3121 comm=test_part1
+[   49.169312] g7_groupinfo: OS=mazora Group=7
+[   84.697569] g7_procinfo: returned info for pid=3992 comm=test_part1
+[   84.697581] g7_groupinfo: OS=mazora Group=7
