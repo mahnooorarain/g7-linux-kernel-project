@@ -1,0 +1,11 @@
+--- /home/ubuntu/pristine/linux-6.8.12/include/linux/sched/rt.h	2024-05-30 12:49:53.000000000 +0500
++++ /home/ubuntu/linux-6.8.12/include/linux/sched/rt.h	2026-12-17 03:06:35.182053158 +0500
+@@ -58,6 +58,7 @@
+  * default timeslice is 100 msecs (used only for SCHED_RR tasks).
+  * Timeslices get refilled after they expire.
+  */
+-#define RR_TIMESLICE		(100 * HZ / 1000)
+ 
++
++#define RR_TIMESLICE        (200 * HZ / 1000)
+ #endif /* _LINUX_SCHED_RT_H */
