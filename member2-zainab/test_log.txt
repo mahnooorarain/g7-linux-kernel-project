@@ -1,0 +1,75 @@
+
+--- MODE A | SCHED_RR | 10 s | timeslice (see /proc/sys/kernel/sched_rr_timeslice_ms) ms ---
+P1 | nice  0 | prio 20 | CPU 3.000 s | share  31.45% | vcsw 1 | ivcsw 14
+P2 | nice  5 | prio 20 | CPU 2.197 s | share  23.04% | vcsw 0 | ivcsw 16
+P3 | nice 10 | prio 20 | CPU 2.142 s | share  22.46% | vcsw 0 | ivcsw 15
+P4 | nice 15 | prio 20 | CPU 2.198 s | share  23.05% | vcsw 0 | ivcsw 16
+Total CPU 9.538 s | total involuntary switches 61
+
+--- MODE C | SCHED_OTHER | 10 s | timeslice (see /proc/sys/kernel/sched_rr_timeslice_ms) ms ---
+P1 | nice  0 | prio  0 | CPU 4.201 s | share  68.03% | vcsw 1 | ivcsw 693
+P2 | nice  5 | prio  0 | CPU 1.375 s | share  22.26% | vcsw 1 | ivcsw 469
+P3 | nice 10 | prio  0 | CPU 0.451 s | share   7.31% | vcsw 1 | ivcsw 152
+P4 | nice 15 | prio  0 | CPU 0.148 s | share   2.40% | vcsw 0 | ivcsw 51
+Total CPU 6.174 s | total involuntary switches 1365
+
+--- MODE A | SCHED_RR | 10 s | timeslice (see /proc/sys/kernel/sched_rr_timeslice_ms) ms ---
+P1 | nice  0 | prio 20 | CPU 3.800 s | share  39.79% | vcsw 1 | ivcsw 24
+P2 | nice  5 | prio 20 | CPU 1.949 s | share  20.41% | vcsw 0 | ivcsw 23
+P3 | nice 10 | prio 20 | CPU 1.899 s | share  19.88% | vcsw 0 | ivcsw 24
+P4 | nice 15 | prio 20 | CPU 1.902 s | share  19.92% | vcsw 0 | ivcsw 23
+Total CPU 9.550 s | total involuntary switches 94
+
+--- MODE A | SCHED_RR | 10 s | timeslice (see /proc/sys/kernel/sched_rr_timeslice_ms) ms ---
+P1 | nice  0 | prio 20 | CPU 2.598 s | share  27.23% | vcsw 1 | ivcsw 16
+P2 | nice  5 | prio 20 | CPU 2.402 s | share  25.18% | vcsw 1 | ivcsw 16
+P3 | nice 10 | prio 20 | CPU 2.401 s | share  25.16% | vcsw 1 | ivcsw 16
+P4 | nice 15 | prio 20 | CPU 2.140 s | share  22.43% | vcsw 0 | ivcsw 15
+Total CPU 9.540 s | total involuntary switches 63
+
+--- MODE B | SCHED_RR | 10 s | timeslice (see /proc/sys/kernel/sched_rr_timeslice_ms) ms ---
+P1 | nice  0 | prio 10 | CPU 0.000 s | share   0.00% | vcsw 1 | ivcsw 0
+P2 | nice  5 | prio 20 | CPU 0.000 s | share   0.00% | vcsw 1 | ivcsw 0
+P3 | nice 10 | prio 30 | CPU 1.325 s | share  13.88% | vcsw 1 | ivcsw 2
+P4 | nice 15 | prio 40 | CPU 8.224 s | share  86.12% | vcsw 0 | ivcsw 12
+Total CPU 9.549 s | total involuntary switches 14
+Total CPU 9.550 s | total involuntary switches 109
+Total CPU 9.515 s | total involuntary switches 110
+Total CPU 9.527 s | total involuntary switches 110
+Total CPU 9.548 s | total involuntary switches 61
+Total CPU 9.517 s | total involuntary switches 62
+Total CPU 9.520 s | total involuntary switches 61
+
+--- MODE A | SCHED_RR | 10 s | timeslice (see /proc/sys/kernel/sched_rr_timeslice_ms) ms ---
+P1 | nice  0 | prio 20 | CPU 2.601 s | share  27.28% | vcsw 1 | ivcsw 17
+P2 | nice  5 | prio 20 | CPU 2.400 s | share  25.18% | vcsw 1 | ivcsw 15
+P3 | nice 10 | prio 20 | CPU 2.399 s | share  25.17% | vcsw 1 | ivcsw 14
+P4 | nice 15 | prio 20 | CPU 2.132 s | share  22.37% | vcsw 0 | ivcsw 16
+Total CPU 9.533 s | total involuntary switches 62
+
+--- MODE B | SCHED_RR | 10 s | timeslice (see /proc/sys/kernel/sched_rr_timeslice_ms) ms ---
+P1 | nice  0 | prio 10 | CPU 0.000 s | share   0.00% | vcsw 1 | ivcsw 0
+P2 | nice  5 | prio 20 | CPU 0.000 s | share   0.00% | vcsw 1 | ivcsw 0
+P3 | nice 10 | prio 30 | CPU 0.951 s | share   9.97% | vcsw 1 | ivcsw 1
+P4 | nice 15 | prio 40 | CPU 8.587 s | share  90.03% | vcsw 0 | ivcsw 15
+Total CPU 9.538 s | total involuntary switches 16
+
+--- MODE C | SCHED_OTHER | 10 s | timeslice (see /proc/sys/kernel/sched_rr_timeslice_ms) ms ---
+P1 | nice  0 | prio  0 | CPU 6.798 s | share  68.03% | vcsw 1 | ivcsw 1099
+P2 | nice  5 | prio  0 | CPU 2.224 s | share  22.26% | vcsw 1 | ivcsw 751
+P3 | nice 10 | prio  0 | CPU 0.732 s | share   7.32% | vcsw 1 | ivcsw 247
+P4 | nice 15 | prio  0 | CPU 0.239 s | share   2.39% | vcsw 0 | ivcsw 80
+Total CPU 9.993 s | total involuntary switches 2177
+Total CPU 9.550 s | total involuntary switches 109
+Total CPU 9.534 s | total involuntary switches 110
+Total CPU 9.507 s | total involuntary switches 111
+Total CPU 9.550 s | total involuntary switches 60
+Total CPU 9.529 s | total involuntary switches 62
+Total CPU 9.530 s | total involuntary switches 56
+
+--- MODE C | SCHED_OTHER | 10 s | timeslice (see /proc/sys/kernel/sched_rr_timeslice_ms) ms ---
+P1 | nice  0 | prio  0 | CPU 6.785 s | share  68.04% | vcsw 0 | ivcsw 1220
+P2 | nice  5 | prio  0 | CPU 2.219 s | share  22.25% | vcsw 1 | ivcsw 769
+P3 | nice 10 | prio  0 | CPU 0.729 s | share   7.31% | vcsw 1 | ivcsw 260
+P4 | nice 15 | prio  0 | CPU 0.240 s | share   2.41% | vcsw 0 | ivcsw 86
+Total CPU 9.972 s | total involuntary switches 2335
