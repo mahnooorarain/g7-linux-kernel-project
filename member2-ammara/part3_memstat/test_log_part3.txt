@@ -1,0 +1,85 @@
+memtest (PID 2841): Group 7 threshold = 80 MB
+
+==================== Step 0: Baseline (0 MB allocated) ====================
+=== Mazora OS (Group 7) - Memory Statistics (/proc/memstat_g7) ===
+Total RAM        : 872434 pages (3489736 KB / 3407 MB)
+Free RAM         : 582671 pages (2330684 KB / 2276 MB)
+Memory Threshold : 80 MB per process
+
+--- Process Statistics (PID 2841: memtest) ---
+Virtual Size     : 691 pages (2764 KB / 2 MB)
+Resident Pages   : 440 pages (1760 KB / 1 MB)
+Minor Page Faults: 109
+Major Page Faults: 0
+Threshold Status : OK (1 MB <= 80 MB)
+
+==================== Step 1: Allocated & touched +24 MB (Total 24 MB) ====================
+=== Mazora OS (Group 7) - Memory Statistics (/proc/memstat_g7) ===
+Total RAM        : 872434 pages (3489736 KB / 3407 MB)
+Free RAM         : 576550 pages (2306200 KB / 2252 MB)
+Memory Threshold : 80 MB per process
+
+--- Process Statistics (PID 2841: memtest) ---
+Virtual Size     : 6835 pages (27340 KB / 26 MB)
+Resident Pages   : 6584 pages (26336 KB / 25 MB)
+Minor Page Faults: 6253
+Major Page Faults: 0
+Threshold Status : OK (25 MB <= 80 MB)
+
+==================== Step 2: Allocated & touched +24 MB (Total 48 MB) ====================
+=== Mazora OS (Group 7) - Memory Statistics (/proc/memstat_g7) ===
+Total RAM        : 872434 pages (3489736 KB / 3407 MB)
+Free RAM         : 570445 pages (2281780 KB / 2228 MB)
+Memory Threshold : 80 MB per process
+
+--- Process Statistics (PID 2841: memtest) ---
+Virtual Size     : 12979 pages (51916 KB / 50 MB)
+Resident Pages   : 12728 pages (50912 KB / 49 MB)
+Minor Page Faults: 12397
+Major Page Faults: 0
+Threshold Status : OK (49 MB <= 80 MB)
+
+==================== Step 3: Allocated & touched +24 MB (Total 72 MB) ====================
+=== Mazora OS (Group 7) - Memory Statistics (/proc/memstat_g7) ===
+Total RAM        : 872434 pages (3489736 KB / 3407 MB)
+Free RAM         : 561115 pages (2244460 KB / 2191 MB)
+Memory Threshold : 80 MB per process
+
+--- Process Statistics (PID 2841: memtest) ---
+Virtual Size     : 19123 pages (76492 KB / 74 MB)
+Resident Pages   : 18872 pages (75488 KB / 73 MB)
+Minor Page Faults: 18541
+Major Page Faults: 0
+Threshold Status : OK (73 MB <= 80 MB)
+
+==================== Step 4: Allocated & touched +24 MB (Total 96 MB) ====================
+=== Mazora OS (Group 7) - Memory Statistics (/proc/memstat_g7) ===
+Total RAM        : 872434 pages (3489736 KB / 3407 MB)
+Free RAM         : 553566 pages (2214264 KB / 2162 MB)
+Memory Threshold : 80 MB per process
+
+--- Process Statistics (PID 2841: memtest) ---
+Virtual Size     : 25267 pages (101068 KB / 98 MB)
+Resident Pages   : 25016 pages (100064 KB / 97 MB)
+Minor Page Faults: 24685
+Major Page Faults: 0
+Threshold Status : EXCEEDED (97 MB > 80 MB)
+
+==================== Step 5: Allocated & touched +24 MB (Total 120 MB) ====================
+=== Mazora OS (Group 7) - Memory Statistics (/proc/memstat_g7) ===
+Total RAM        : 872434 pages (3489736 KB / 3407 MB)
+Free RAM         : 544893 pages (2179572 KB / 2128 MB)
+Memory Threshold : 80 MB per process
+
+--- Process Statistics (PID 2841: memtest) ---
+Virtual Size     : 31411 pages (125644 KB / 122 MB)
+Resident Pages   : 31160 pages (124640 KB / 121 MB)
+Minor Page Faults: 30829
+Major Page Faults: 0
+Threshold Status : EXCEEDED (121 MB > 80 MB)
+
+Check kernel warning in dmesg with: sudo dmesg | grep memstat_g7
+--- dmesg memstat_g7 ---
+[    5.637322] memstat_g7: loaded (/proc/memstat_g7 created, Group 7 threshold = 80 MB)
+[   41.010573] memstat_g7: WARNING! Process memtest (PID 2841) exceeded Group 7 memory threshold (97 MB > 80 MB)
+[   41.192510] memstat_g7: WARNING! Process memtest (PID 2841) exceeded Group 7 memory threshold (121 MB > 80 MB)

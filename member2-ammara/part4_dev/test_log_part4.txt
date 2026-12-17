@@ -1,0 +1,39 @@
+=== Step 1: Cleared /dev/group7 -> byte count = 0 (max 4096 bytes) ===
+=== Step 2: Releasing PROC-A (PID 2916) & PROC-B (PID 2917) concurrently ===
+=== Step 3: After concurrent writes, ioctl byte count = 348 ===
+=== Step 4: Read 348 bytes from /dev/group7 ===
+[PROC-A PID=2916] message #1
+[PROC-B PID=2917] message #1
+[PROC-A PID=2916] message #2
+[PROC-B PID=2917] message #2
+[PROC-A PID=2916] message #3
+[PROC-B PID=2917] message #3
+[PROC-A PID=2916] message #4
+[PROC-B PID=2917] message #4
+[PROC-A PID=2916] message #5
+[PROC-B PID=2917] message #5
+[PROC-B PID=2917] message #6
+[PROC-A PID=2916] message #6
+=== Step 5: After G7_IOCTL_CLEAR, ioctl byte count = 0 ===
+--- dmesg group7 ---
+[    5.639281] group7: /dev/group7 registered (major=240 minor=0, buffer=4096 bytes)
+[   41.260219] group7: opened by PID 2914 (devtest)
+[   41.260228] group7: buffer cleared via ioctl by PID 2914
+[   41.260527] group7: opened by PID 2916 (devtest)
+[   41.260566] group7: PID 2916 (devtest) wrote 29 bytes (total=29/4096)
+[   41.260590] group7: opened by PID 2917 (devtest)
+[   41.260620] group7: PID 2917 (devtest) wrote 29 bytes (total=58/4096)
+[   41.261711] group7: PID 2916 (devtest) wrote 29 bytes (total=87/4096)
+[   41.261758] group7: PID 2917 (devtest) wrote 29 bytes (total=116/4096)
+[   41.262813] group7: PID 2916 (devtest) wrote 29 bytes (total=145/4096)
+[   41.262876] group7: PID 2917 (devtest) wrote 29 bytes (total=174/4096)
+[   41.263899] group7: PID 2916 (devtest) wrote 29 bytes (total=203/4096)
+[   41.264032] group7: PID 2917 (devtest) wrote 29 bytes (total=232/4096)
+[   41.265000] group7: PID 2916 (devtest) wrote 29 bytes (total=261/4096)
+[   41.265117] group7: PID 2917 (devtest) wrote 29 bytes (total=290/4096)
+[   41.266243] group7: PID 2917 (devtest) wrote 29 bytes (total=319/4096)
+[   41.266247] group7: PID 2916 (devtest) wrote 29 bytes (total=348/4096)
+[   41.267351] group7: closed by PID 2917 (devtest)
+[   41.267405] group7: closed by PID 2916 (devtest)
+[   41.267649] group7: buffer cleared via ioctl by PID 2914
+[   41.267652] group7: closed by PID 2914 (devtest)
