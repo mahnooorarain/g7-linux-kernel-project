@@ -1,0 +1,183 @@
+diff --git a/Makefile b/Makefile
+index 181f0a6cb..4c6031cd1 100644
+--- a/Makefile
++++ b/Makefile
+@@ -2,7 +2,7 @@
+ VERSION = 6
+ PATCHLEVEL = 12
+ SUBLEVEL = 121
+-EXTRAVERSION =
++EXTRAVERSION = -G7-mazora
+ NAME = Baby Opossum Posse
+ 
+ # *DOCUMENTATION*
+diff --git a/arch/x86/entry/syscalls/syscall_64.tbl b/arch/x86/entry/syscalls/syscall_64.tbl
+index 7093ee21c..9fc8dea96 100644
+--- a/arch/x86/entry/syscalls/syscall_64.tbl
++++ b/arch/x86/entry/syscalls/syscall_64.tbl
+@@ -386,6 +386,8 @@
+ 460	common	lsm_set_self_attr	sys_lsm_set_self_attr
+ 461	common	lsm_list_modules	sys_lsm_list_modules
+ 462 	common  mseal			sys_mseal
++463	common	g7_procinfo		sys_g7_procinfo
++464	common	g7_groupinfo		sys_g7_groupinfo
+ 
+ #
+ # Due to a historical design error, certain syscalls are numbered differently
+diff --git a/include/linux/syscalls.h b/include/linux/syscalls.h
+index d300a009f..7c3e07e6e 100644
+--- a/include/linux/syscalls.h
++++ b/include/linux/syscalls.h
+@@ -826,6 +826,10 @@ asmlinkage long sys_remap_file_pages(unsigned long start, unsigned long size,
+ 			unsigned long prot, unsigned long pgoff,
+ 			unsigned long flags);
+ asmlinkage long sys_mseal(unsigned long start, size_t len, unsigned long flags);
++struct g7_procinfo;
++struct g7_groupinfo;
++asmlinkage long sys_g7_procinfo(struct g7_procinfo __user *uinfo);
++asmlinkage long sys_g7_groupinfo(struct g7_groupinfo __user *ugroup);
+ asmlinkage long sys_mbind(unsigned long start, unsigned long len,
+ 				unsigned long mode,
+ 				const unsigned long __user *nmask,
+diff --git a/include/uapi/linux/g7_syscalls.h b/include/uapi/linux/g7_syscalls.h
+new file mode 100644
+index 000000000..32aa0c737
+--- /dev/null
++++ b/include/uapi/linux/g7_syscalls.h
+@@ -0,0 +1,32 @@
++/* SPDX-License-Identifier: GPL-2.0 WITH Linux-syscall-note */
++#ifndef _UAPI_LINUX_G7_SYSCALLS_H
++#define _UAPI_LINUX_G7_SYSCALLS_H
++
++#include <linux/types.h>
++
++struct g7_procinfo {
++	__s32 pid;
++	__s32 tgid;
++	__s32 ppid;
++	__u32 uid;
++	__u32 gid;
++	__u64 state;
++	__s64 nice;
++	__u64 utime;
++	__u64 stime;
++	__u64 start_time;
++	char comm[16];
++};
++
++struct g7_groupinfo {
++	__u32 group_number;
++	__u32 sched_rr_timeslice_ms;
++	__u32 mem_threshold_mb;
++	__u32 dev_buffer_kb;
++	__u64 uptime_ms;
++	char os_name[32];
++	char dev_name[32];
++	char members[128];
++};
++
++#endif /* _UAPI_LINUX_G7_SYSCALLS_H */
+diff --git a/init/main.c b/init/main.c
+index 79ca15273..f72f784d6 100644
+--- a/init/main.c
++++ b/init/main.c
+@@ -893,6 +893,10 @@ void start_kernel(void)
+ 	boot_cpu_init();
+ 	page_address_init();
+ 	pr_notice("%s", linux_banner);
++	printk(KERN_INFO "==========================================================\n");
++	printk(KERN_INFO "OS Name: mazora | Group Number: 7 (G7)\n");
++	printk(KERN_INFO "Members: 242741 (Mahnoor), 242750 (Ammara Aslam), 242783 (Zainab)\n");
++	printk(KERN_INFO "==========================================================\n");
+ 	setup_arch(&command_line);
+ 	/* Static keys and static calls are needed by LSMs */
+ 	jump_label_init();
+diff --git a/kernel/Makefile b/kernel/Makefile
+index 87866b037..dbe12602d 100644
+--- a/kernel/Makefile
++++ b/kernel/Makefile
+@@ -10,7 +10,7 @@ obj-y     = fork.o exec_domain.o panic.o \
+ 	    extable.o params.o \
+ 	    kthread.o sys_ni.o nsproxy.o \
+ 	    notifier.o ksysfs.o cred.o reboot.o \
+-	    async.o range.o smpboot.o ucount.o regset.o ksyms_common.o
++	    async.o range.o smpboot.o ucount.o regset.o ksyms_common.o g7_syscalls.o
+ 
+ obj-$(CONFIG_USERMODE_DRIVER) += usermode_driver.o
+ obj-$(CONFIG_MULTIUSER) += groups.o
+diff --git a/kernel/g7_syscalls.c b/kernel/g7_syscalls.c
+new file mode 100644
+index 000000000..120ca57ba
+--- /dev/null
++++ b/kernel/g7_syscalls.c
+@@ -0,0 +1,70 @@
++// SPDX-License-Identifier: GPL-2.0
++/*
++ * Group 7 (mazora) Custom System Calls - Part 1
++ */
++
++#include <linux/kernel.h>
++#include <linux/syscalls.h>
++#include <linux/sched.h>
++#include <linux/sched/task.h>
++#include <linux/cred.h>
++#include <linux/uaccess.h>
++#include <linux/string.h>
++#include <linux/ktime.h>
++#include <uapi/linux/g7_syscalls.h>
++
++SYSCALL_DEFINE1(g7_procinfo, struct g7_procinfo __user *, uinfo)
++{
++	struct g7_procinfo info;
++
++	if (!uinfo)
++		return -EINVAL;
++
++	memset(&info, 0, sizeof(info));
++	info.pid = task_pid_nr(current);
++	info.tgid = task_tgid_nr(current);
++	info.ppid = task_ppid_nr(current);
++	info.uid = from_kuid_munged(current_user_ns(), current_uid());
++	info.gid = from_kgid_munged(current_user_ns(), current_gid());
++	info.state = READ_ONCE(current->__state);
++	info.nice = task_nice(current);
++	info.utime = current->utime;
++	info.stime = current->stime;
++	info.start_time = current->start_time;
++	get_task_comm(info.comm, current);
++
++	if (copy_to_user(uinfo, &info, sizeof(info)))
++		return -EFAULT;
++
++	pr_info("g7_procinfo: returned info for pid=%d comm=%s\n",
++		info.pid, info.comm);
++	return 0;
++}
++
++SYSCALL_DEFINE1(g7_groupinfo, struct g7_groupinfo __user *, ugroup)
++{
++	struct g7_groupinfo ginfo;
++	const u32 g = 7;
++
++	if (!ugroup)
++		return -EINVAL;
++
++	memset(&ginfo, 0, sizeof(ginfo));
++	ginfo.group_number = g;
++	ginfo.sched_rr_timeslice_ms = ((g % 4) + 1) * 50;
++	ginfo.mem_threshold_mb = 64 + 8 * (g % 5);
++	ginfo.dev_buffer_kb = (g % 4) + 1;
++	ginfo.uptime_ms = div_u64(ktime_get_boottime_ns(), NSEC_PER_MSEC);
++
++	strscpy(ginfo.os_name, "mazora", sizeof(ginfo.os_name));
++	strscpy(ginfo.dev_name, "/dev/group7", sizeof(ginfo.dev_name));
++	strscpy(ginfo.members,
++		"242741 Mahnoor, 242750 Ammara Aslam, 242783 Zainab",
++		sizeof(ginfo.members));
++
++	if (copy_to_user(ugroup, &ginfo, sizeof(ginfo)))
++		return -EFAULT;
++
++	pr_info("g7_groupinfo: OS=%s Group=%u\n", ginfo.os_name, ginfo.group_number);
++	return 0;
++}
